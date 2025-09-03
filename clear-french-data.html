@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear French Data - Daily Kaizen</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .button {
+            background-color: #dc2626;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        .button:hover {
+            background-color: #b91c1c;
+        }
+        .success {
+            background-color: #10b981;
+        }
+        .success:hover {
+            background-color: #059669;
+        }
+        .info {
+            background-color: #f3f4f6;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .warning {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧹 Clear French Data - Daily Kaizen</h1>
+        
+        <div class="warning">
+            <strong>⚠️ Attention:</strong> Cette action va supprimer toutes les données sauvegardées (clients, configurations, etc.) et forcer l'utilisation des nouveaux templates en anglais.
+        </div>
+
+        <div class="info">
+            <strong>📋 Ce qui sera supprimé:</strong>
+            <ul>
+                <li>Configurations de clients sauvegardées</li>
+                <li>Templates personnalisés</li>
+                <li>Données de réunions</li>
+                <li>Préférences utilisateur</li>
+            </ul>
+        </div>
+
+        <h3>Étapes à suivre:</h3>
+        <ol>
+            <li>Cliquez sur "Clear All French Data" ci-dessous</li>
+            <li>Rechargez votre application Daily Kaizen</li>
+            <li>L'application utilisera automatiquement les nouveaux templates en anglais</li>
+        </ol>
+
+        <button class="button" onclick="clearAllData()">
+            🗑️ Clear All French Data
+        </button>
+
+        <button class="button success" onclick="openApp()" style="display: none;" id="openAppBtn">
+            🚀 Open Daily Kaizen App
+        </button>
+
+        <div id="result" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        function clearAllData() {
+            try {
+                // Clear all Daily Kaizen related localStorage data
+                localStorage.removeItem('dailyKaizenConfig');
+                localStorage.removeItem('dailyKaizenTemplates');
+                localStorage.removeItem('dailyKaizenMeetings');
+                localStorage.removeItem('dailyKaizenAI');
+                
+                // Clear any other potential keys
+                const keysToRemove = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key && key.toLowerCase().includes('kaizen')) {
+                        keysToRemove.push(key);
+                    }
+                }
+                
+                keysToRemove.forEach(key => localStorage.removeItem(key));
+                
+                document.getElementById('result').innerHTML = `
+                    <div style="background-color: #d1fae5; border: 1px solid #10b981; padding: 15px; border-radius: 6px; color: #065f46;">
+                        <strong>✅ Succès!</strong><br>
+                        Toutes les données françaises ont été supprimées.<br>
+                        <strong>Prochaine étape:</strong> Ouvrez votre application Daily Kaizen - elle utilisera maintenant les templates anglais.
+                    </div>
+                `;
+                
+                document.getElementById('openAppBtn').style.display = 'inline-block';
+                
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <div style="background-color: #fee2e2; border: 1px solid #dc2626; padding: 15px; border-radius: 6px; color: #991b1b;">
+                        <strong>❌ Erreur:</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        function openApp() {
+            // Try to open the app on the most common development ports
+            const ports = [3001, 3000, 5173, 8080];
+            
+            for (const port of ports) {
+                try {
+                    window.open(`http://localhost:${port}`, '_blank');
+                    break;
+                } catch (e) {
+                    console.log(`Port ${port} not available`);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

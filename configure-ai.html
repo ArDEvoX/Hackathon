@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configure AI - Daily Kaizen</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f3f4f6;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+        .success {
+            color: #10b981;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .info {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+        .button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .button:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI Configuration</h1>
+        <div class="success">✅ AI configured successfully!</div>
+        <div class="info">
+            Your OpenAI API key has been configured and the AI assistant is now ready to help you.
+        </div>
+        <a href="http://localhost:3000" class="button">Access Daily Kaizen</a>
+    </div>
+
+    <script>
+        // Configure the OpenAI API key in localStorage
+        // Note: Replace 'YOUR_OPENAI_API_KEY_HERE' with your actual OpenAI API key
+        const apiKey = 'YOUR_OPENAI_API_KEY_HERE';
+        
+        if (apiKey === 'YOUR_OPENAI_API_KEY_HERE') {
+            alert('Please configure your OpenAI API key in the configure-ai.html file before using AI features.');
+            return;
+        }
+        
+        // Set the API key in localStorage
+        localStorage.setItem('openai_api_key', apiKey);
+        
+        console.log('OpenAI API key configured successfully!');
+        
+        // Auto-redirect after 3 seconds
+        setTimeout(() => {
+            window.location.href = 'http://localhost:3000';
+        }, 3000);
+    </script>
+</body>
+</html>
